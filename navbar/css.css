@@ -1,0 +1,90 @@
+/* Styles de base de la barre de navigation */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #333;
+  padding: 10px 20px;
+  color: white;
+}
+
+.logo {
+  color: white;
+  text-decoration: none;
+  font-size: 24px;
+}
+
+/* Masquer le toggle et l'icône sur les écrans larges */
+.menu-toggle,
+.menu-icon {
+  display: none;
+}
+
+/* Styles de la liste de liens sur les écrans larges */
+.menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  margin-left: 20px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+}
+
+/* Styles pour les écrans de petite taille (mobile) */
+@media (max-width: 768px) {
+  /* Afficher le toggle et l'icône hamburger */
+  .menu-toggle,
+  .menu-icon {
+    display: block;
+    cursor: pointer;
+  }
+
+  /* Styles de l'icône hamburger (les 3 lignes) */
+  .menu-icon span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+    transition: 0.4s;
+  }
+
+  /* Masquer les liens de navigation par défaut sur mobile */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 60px; /* Ajustez selon la hauteur de votre barre */
+    left: 0;
+    width: 100%;
+    background-color: #333;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    z-index: 1;
+  }
+
+  /* Afficher les liens de navigation quand le menu est ouvert */
+  .menu-toggle:checked + .menu-icon + .menu {
+    display: flex;
+  }
+
+  /* Styles pour le menu ouvert */
+  .menu-toggle:checked + .menu-icon span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .menu-toggle:checked + .menu-icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle:checked + .menu-icon span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+}

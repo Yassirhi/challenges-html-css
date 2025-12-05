@@ -1,0 +1,10 @@
+.parent{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+}
+.card{
+    background-color: rgb(188, 234, 38);
+    text-align: center;
+    width: 300px;
+}
